@@ -6,6 +6,17 @@ import type { Certificado } from './types';
 // 3. Inclua um objeto nesta lista. Imagem e PDF são opcionais.
 // Os mais recentes ficam primeiro.
 export const certificados: Certificado[] = [
+
+
+   {
+    id: 'Centro Universitario Uninorte',
+    nome: 'Analise e Desenvolvimento de Sistemas',
+    emissor: 'Uninorte',
+    data: 'Dez/2025',
+    imagem: '/img/certificados/analise-e-desenvolvimento.jpg',
+    pdf: '/docs/certificados/analise-e-desenvolvimento.pdf',
+  },
+
   {
     id: 'fiap-engenharia-software',
     nome: 'Nano Course de Engenharia de Software (100h)',
@@ -78,4 +89,7 @@ export const certificados: Certificado[] = [
     imagem: '/img/certificados/udemy-banco-de-dados-sql.jpg',
     pdf: '/docs/certificados/udemy-banco-de-dados-sql.pdf',
   },
+
+ 
+  
 ];
