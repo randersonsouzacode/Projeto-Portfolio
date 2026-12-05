@@ -1,8 +1,9 @@
 /*
-AJUSTES.CSS — pequenas adaptações para a versão em React.
+  AJUSTES.CSS — pequenas adaptações para a versão em React.
 */
+
 /* O site original reservava espaço no rodapé para o player de música.
-Como esta versão não tem player, o espaço não é necessário. */
+   Como esta versão não tem player, o espaço não é necessário. */
 .site-footer .social-links {
-padding-right: 0;
+  padding-right: 0;
 }
