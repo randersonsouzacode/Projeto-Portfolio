@@ -1,0 +1,228 @@
+/*
+  ROOT.CSS — Variáveis do projeto (cores, tipografia, espaçamento...)
+
+  COMO TROCAR AS CORES
+  Cada cor da paleta está escrita UMA única vez, no formato "R, G, B"
+  (o hexadecimal equivalente fica no comentário ao lado).
+  Mudou o valor aqui, mudou no site inteiro — inclusive transparências
+  e degradês, que usam rgba(var(--cor-rgb), opacidade).
+
+  Ordem do arquivo:
+    1. Paleta (valores originais)      <- é aqui que você edita
+    2. Cores semânticas                (texto, fundo, borda... usam a paleta)
+    3. Degradês e sombras
+    4. Fontes, espaçamentos, bordas, animações e camadas
+*/
+
+:root {
+  /* ==========================================================
+     1. PALETA
+  ========================================================== */
+
+  /* Cor principal (azul) */
+  --color-primary-rgb: 96, 165, 250;        /* #60a5fa */
+  --color-primary-hover-rgb: 147, 197, 253; /* #93c5fd */
+  --color-primary-light-rgb: 191, 219, 254; /* #bfdbfe */
+
+  /* Cores de apoio (degradê e destaques) */
+  --color-cyan-rgb: 56, 189, 248;           /* #38bdf8 */
+  --color-indigo-rgb: 129, 140, 248;        /* #818cf8 */
+  --color-violet-rgb: 192, 132, 252;        /* #c084fc */
+  --color-blue-strong-rgb: 59, 130, 246;    /* #3b82f6 */
+  --color-violet-strong-rgb: 139, 92, 246;  /* #8b5cf6 */
+
+  /* Status (online, sucesso, terminal) */
+  --color-green-rgb: 74, 222, 128;          /* #4ade80 */
+  --color-green-light-rgb: 134, 239, 172;   /* #86efac */
+  --color-green-strong-rgb: 34, 197, 94;    /* #22c55e */
+  --color-emerald-rgb: 52, 211, 153;        /* #34d399 */
+  --color-emerald-light-rgb: 110, 231, 183; /* #6ee7b7 */
+  --color-success-rgb: 111, 191, 115;       /* #6fbf73 */
+  --color-error-rgb: 211, 107, 100;         /* #d36b64 */
+  --color-dot-red-rgb: 138, 74, 70;         /* #8a4a46 */
+  --color-dot-yellow-rgb: 138, 122, 58;     /* #8a7a3a */
+  --color-dot-green-rgb: 77, 122, 82;       /* #4d7a52 */
+
+  /* Fundos (do mais escuro ao mais claro) */
+  --color-shade-3-rgb: 5, 6, 8;             /* #050608 */
+  --color-shade-4-rgb: 2, 6, 15;            /* #02060f */
+  --color-shade-1-rgb: 2, 6, 23;            /* #020617 */
+  --color-shade-2-rgb: 5, 10, 20;           /* #050a14 */
+  --color-bg-darkest-rgb: 8, 15, 28;        /* #080f1c */
+  --color-bg-footer-rgb: 8, 13, 24;         /* #080d18 */
+  --color-bg-deep-rgb: 8, 13, 25;           /* #080d19 */
+  --color-bg-ink-rgb: 9, 17, 31;            /* #09111f */
+  --color-bg-night-alt-rgb: 10, 18, 32;     /* #0a1220 */
+  --color-bg-night-rgb: 10, 18, 33;         /* #0a1221 */
+  --color-bg-rgb: 11, 17, 32;               /* #0b1120 */
+  --color-bg-panel-rgb: 13, 23, 40;         /* #0d1728 */
+  --color-bg-card-rgb: 15, 23, 42;          /* #0f172a */
+  --color-bg-elevated-rgb: 17, 24, 39;      /* #111827 */
+  --color-bg-surface-rgb: 17, 28, 47;       /* #111c2f */
+  --color-bg-panel-hover-rgb: 17, 30, 50;   /* #111e32 */
+  --color-bg-surface-2-rgb: 19, 32, 53;     /* #132035 */
+  --color-bg-raised-rgb: 30, 41, 59;        /* #1e293b */
+
+  /* Textos (do mais claro ao mais escuro) */
+  --color-text-strong-rgb: 248, 250, 252;   /* #f8fafc */
+  --color-text-rgb: 241, 245, 249;          /* #f1f5f9 */
+  --color-text-tint-1-rgb: 229, 237, 248;   /* #e5edf8 */
+  --color-text-tint-2-rgb: 219, 229, 243;   /* #dbe5f3 */
+  --color-text-tint-3-rgb: 215, 228, 245;   /* #d7e4f5 */
+  --color-text-soft-rgb: 203, 213, 225;     /* #cbd5e1 */
+  --color-text-tint-4-rgb: 198, 210, 226;   /* #c6d2e2 */
+  --color-text-tint-5-rgb: 183, 196, 214;   /* #b7c4d6 */
+  --color-text-tint-6-rgb: 154, 169, 189;   /* #9aa9bd */
+  --color-slate-rgb: 148, 163, 184;         /* #94a3b8 (texto apagado e bordas) */
+  --color-text-tint-7-rgb: 145, 161, 184;   /* #91a1b8 */
+  --color-text-tint-8-rgb: 130, 145, 169;   /* #8291a9 */
+  --color-text-tint-9-rgb: 129, 144, 166;   /* #8190a6 */
+  --color-text-faint-rgb: 100, 116, 139;    /* #64748b */
+  --color-text-inverse-rgb: 8, 17, 31;      /* #08111f (texto sobre botões claros) */
+  --color-gray-light-rgb: 199, 204, 212;    /* #c7ccd4 */
+  --color-gray-rgb: 92, 99, 110;            /* #5c636e */
+
+  /* Preto e branco */
+  --color-white-rgb: 255, 255, 255;         /* #ffffff */
+  --color-black-rgb: 0, 0, 0;               /* #000000 */
+
+
+  /* ==========================================================
+     2. CORES SEMÂNTICAS (usadas no CSS das páginas)
+  ========================================================== */
+
+  /* Principal */
+  --color-primary: rgb(var(--color-primary-rgb));
+  --color-primary-hover: rgb(var(--color-primary-hover-rgb));
+  --color-primary-light: rgb(var(--color-primary-light-rgb));
+  --color-primary-soft: rgba(var(--color-primary-rgb), 0.12);
+  --color-secondary: var(--color-primary);
+  --color-accent: var(--color-primary);
+  --color-accent-warm: var(--color-primary);
+  --color-link: var(--color-primary);
+
+  /* Apoio */
+  --color-cyan: rgb(var(--color-cyan-rgb));
+  --color-indigo: rgb(var(--color-indigo-rgb));
+  --color-violet: rgb(var(--color-violet-rgb));
+  --color-blue-strong: rgb(var(--color-blue-strong-rgb));
+  --color-violet-strong: rgb(var(--color-violet-strong-rgb));
+
+  /* Status */
+  --color-green: rgb(var(--color-green-rgb));
+  --color-green-light: rgb(var(--color-green-light-rgb));
+  --color-green-strong: rgb(var(--color-green-strong-rgb));
+  --color-emerald: rgb(var(--color-emerald-rgb));
+  --color-emerald-light: rgb(var(--color-emerald-light-rgb));
+  --color-success: rgb(var(--color-success-rgb));
+  --color-error: rgb(var(--color-error-rgb));
+  --color-dot-red: rgb(var(--color-dot-red-rgb));
+  --color-dot-yellow: rgb(var(--color-dot-yellow-rgb));
+  --color-dot-green: rgb(var(--color-dot-green-rgb));
+
+  /* Superfícies */
+  --color-bg: rgb(var(--color-bg-rgb));
+  --color-bg-elevated: rgb(var(--color-bg-elevated-rgb));
+  --color-bg-card: rgb(var(--color-bg-card-rgb));
+  --color-bg-header: rgba(var(--color-bg-rgb), 0.92);
+  --color-bg-footer: rgb(var(--color-bg-footer-rgb));
+  --color-bg-deep: rgb(var(--color-bg-deep-rgb));
+  --color-bg-panel: rgb(var(--color-bg-panel-rgb));
+  --color-bg-panel-hover: rgb(var(--color-bg-panel-hover-rgb));
+  --color-bg-night-alt: rgb(var(--color-bg-night-alt-rgb));
+  --color-bg-darkest: rgb(var(--color-bg-darkest-rgb));
+
+  /* Textos */
+  --color-text-strong: rgb(var(--color-text-strong-rgb));
+  --color-text: rgb(var(--color-text-rgb));
+  --color-text-tint-1: rgb(var(--color-text-tint-1-rgb));
+  --color-text-tint-2: rgb(var(--color-text-tint-2-rgb));
+  --color-text-tint-3: rgb(var(--color-text-tint-3-rgb));
+  --color-text-soft: rgb(var(--color-text-soft-rgb));
+  --color-text-tint-4: rgb(var(--color-text-tint-4-rgb));
+  --color-text-tint-5: rgb(var(--color-text-tint-5-rgb));
+  --color-text-tint-6: rgb(var(--color-text-tint-6-rgb));
+  --color-text-muted: rgb(var(--color-slate-rgb));
+  --color-text-tint-7: rgb(var(--color-text-tint-7-rgb));
+  --color-text-tint-8: rgb(var(--color-text-tint-8-rgb));
+  --color-text-tint-9: rgb(var(--color-text-tint-9-rgb));
+  --color-text-faint: rgb(var(--color-text-faint-rgb));
+  --color-text-inverse: rgb(var(--color-text-inverse-rgb));
+  --color-gray-light: rgb(var(--color-gray-light-rgb));
+  --color-gray: rgb(var(--color-gray-rgb));
+  --color-white: rgb(var(--color-white-rgb));
+  --color-black: rgb(var(--color-black-rgb));
+
+  /* Bordas */
+  --color-border-rgb: var(--color-slate-rgb);
+  --color-border: rgba(var(--color-border-rgb), 0.12);
+  --color-border-strong: rgba(var(--color-border-rgb), 0.2);
+  --color-border-accent: rgba(var(--color-primary-rgb), 0.35);
+
+
+  /* ==========================================================
+     3. DEGRADÊS E SOMBRAS
+  ========================================================== */
+
+  --grad: linear-gradient(120deg, var(--color-cyan), var(--color-indigo) 50%, var(--color-violet));
+  --shadow-sm: 0 8px 24px rgba(var(--color-black-rgb), 0.22);
+  --shadow-md: 0 18px 40px rgba(var(--color-black-rgb), 0.32);
+  --shadow-focus: 0 0 0 3px rgba(var(--color-primary-rgb), 0.3);
+
+
+  /* ==========================================================
+     4. TIPOGRAFIA, ESPAÇAMENTOS E LAYOUT
+  ========================================================== */
+
+  /* Fontes */
+  --font-sans: "IBM Plex Sans", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", "Consolas", monospace;
+
+  /* Tamanhos de fonte */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.375rem;
+  --fs-2xl: 1.75rem;
+  --fs-3xl: 2.25rem;
+  --fs-4xl: clamp(2.25rem, 5vw, 3.5rem);
+  --lh-tight: 1.15;
+  --lh-body: 1.65;
+
+  /* Espaçamentos */
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.25rem;
+  --space-2xl: 3.5rem;
+  --space-3xl: 5.5rem;
+
+  /* Bordas */
+  --border-width: 1px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-full: 999px;
+
+  /* Animações */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 160ms var(--ease);
+  --transition-normal: 280ms var(--ease);
+  --transition-slow: 480ms var(--ease);
+
+  /* Camadas (z-index) */
+  --z-header: 1000;
+  --z-overlay: 2000;
+  --z-modal: 2100;
+  --z-player: 1500;
+
+  /* Layout */
+  --header-height: 76px;
+  --container-lg: 1160px;
+  --container-width: 1160px;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
+  --page-gap-top: clamp(1.25rem, 3vw, 2rem);  /* espaço entre o menu e o início da página */
+}

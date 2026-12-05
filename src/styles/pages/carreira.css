@@ -1,0 +1,682 @@
+/*
+  CARREIRA.CSS — Página Carreira (carreira.html).
+  Trajetória: projetos, formação e experiência em linha do tempo.
+*/
+
+.page-intro h1 {
+  margin-bottom: var(--space-sm);
+}
+
+/*
+==================================================
+   TRAJETÓRIA — BRUNO DEV
+   Identidade visual alinhada à página Home
+==================================================
+*/
+/* ---------- Variáveis e base ---------- */
+.trajectory-page {
+  --tr-bg: var(--color-bg-deep);
+  --tr-card: var(--color-bg-panel);
+  --tr-card-hover: var(--color-bg-panel-hover);
+  --tr-text: var(--color-text);
+  --tr-muted: var(--color-text-muted);
+  --tr-border: rgba(var(--color-border-rgb), 0.15);
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-height: 100vh;
+  padding: clamp(60px, 8vw, 100px) 0;
+  color: var(--tr-text);
+  background: radial-gradient( ellipse at 10% 5%, rgba(var(--color-primary-rgb), 0.09), transparent 35% ),
+      radial-gradient( ellipse at 90% 30%, rgba(var(--color-primary-rgb), 0.07), transparent 32% );
+}
+
+.trajectory-page *,
+.trajectory-page *::before,
+.trajectory-page *::after {
+  box-sizing: border-box;
+}
+
+.trajectory-page .container {
+  width: min(1100px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+/* Evita que estilos globais criem molduras duplicadas */
+.trajectory-page .trajectory-section {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+  margin-top: clamp(65px, 9vw, 105px);
+}
+
+.trajectory-page .section-heading {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  max-width: 720px;
+  margin: 0 0 36px;
+}
+
+.trajectory-page .timeline {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+
+/*
+==================================================
+   INTRODUÇÃO
+==================================================
+*/
+.trajectory-page > .container > .page-intro {
+  max-width: 760px;
+  margin: 0 0 clamp(60px, 8vw, 90px);
+}
+
+.trajectory-page .page-intro h1 {
+  margin: 0;
+  color: var(--tr-text);
+}
+
+.trajectory-page .page-intro h1 span,
+.trajectory-page .section-heading h2 span {
+  color: var(--color-primary);
+}
+
+.trajectory-page .page-lead {
+  max-width: 650px;
+  margin: 22px 0 0;
+  color: var(--tr-muted);
+  font-size: clamp(0.98rem, 1.5vw, 1.1rem);
+  line-height: 1.85;
+}
+
+.trajectory-page .section-number {
+  display: block;
+  margin-bottom: 14px;
+  color: var(--color-primary);
+  font-size: 0.73rem;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+}
+
+.trajectory-page .section-heading h2 {
+  margin: 0;
+  color: var(--tr-text);
+  font-size: clamp(2rem, 4.5vw, 3rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+}
+
+.trajectory-page .section-heading > p {
+  max-width: 620px;
+  margin: 16px 0 0;
+  color: var(--tr-muted);
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+/*
+==================================================
+   ITEM DA TIMELINE
+   Remove a moldura externa duplicada
+==================================================
+*/
+.trajectory-page .timeline-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 140px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  outline: none;
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* Desativa possíveis pseudo-elementos antigos */
+.trajectory-page .timeline-item::before,
+.trajectory-page .timeline-item::after {
+  content: none;
+  display: none;
+}
+
+/*
+==================================================
+   DATA E MARCADOR
+==================================================
+*/
+.trajectory-page .timeline-date {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  min-height: 54px;
+  padding: 22px 0 0;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.5;
+  text-align: right;
+}
+
+/* Marcador azul */
+.trajectory-page .timeline-dot {
+  position: absolute;
+  top: 32px;
+  right: -42px;
+  z-index: 3;
+  width: 13px;
+  height: 13px;
+  flex: 0 0 13px;
+  border: 3px solid var(--tr-bg);
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb), 0.12),
+      0 0 14px rgba(var(--color-primary-rgb), 0.4);
+  transition: background 0.25s ease, box-shadow 0.25s ease;
+}
+
+/*
+==================================================
+   CARD PRINCIPAL
+   Este é o único elemento com moldura
+==================================================
+*/
+.trajectory-page .timeline-content {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: clamp(22px, 3vw, 32px);
+  border: 1px solid rgba(var(--color-primary-rgb), 0.28);
+  border-radius: 21px;
+  background: linear-gradient( 145deg, rgba(var(--color-bg-surface-rgb), 0.98), rgba(var(--color-bg-ink-rgb), 0.98) );
+  box-shadow: 0 12px 35px rgba(var(--color-black-rgb), 0.13),
+      inset 0 1px 0 rgba(var(--color-white-rgb), 0.025);
+  overflow: hidden;
+  transition: transform 0.3s ease,
+      border-color 0.3s ease,
+      background 0.3s ease,
+      box-shadow 0.3s ease;
+}
+
+/* Linha azul e roxa no topo do card */
+.trajectory-page .timeline-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient( 90deg, var(--color-primary-hover), var(--color-primary), transparent );
+  opacity: 0.9;
+  pointer-events: none;
+}
+
+/* Brilho decorativo discreto */
+.trajectory-page .timeline-content::after {
+  content: "";
+  position: absolute;
+  top: -100px;
+  right: -100px;
+  z-index: -1;
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  background: rgba(var(--color-primary-rgb), 0.045);
+  filter: blur(45px);
+  pointer-events: none;
+}
+
+/*
+==================================================
+   CABEÇALHO DO CARD
+==================================================
+*/
+.trajectory-page .timeline-card-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 24px;
+}
+
+.trajectory-page .timeline-tag {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  padding: 8px 11px;
+  border: 1px solid rgba(var(--color-primary-rgb), 0.2);
+  border-radius: 7px;
+  background: rgba(var(--color-primary-rgb), 0.08);
+  color: var(--color-primary);
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.025em;
+}
+
+.trajectory-page .timeline-index {
+  color: rgba(var(--color-border-rgb), 0.4);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/*
+==================================================
+   TÍTULOS E DESCRIÇÕES
+==================================================
+*/
+.trajectory-page .timeline-content h3 {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 10px;
+  color: var(--tr-text);
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.trajectory-page .timeline-content .company {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 20px;
+  color: var(--color-primary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  line-height: 1.7;
+}
+
+.trajectory-page .timeline-description {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: var(--tr-muted);
+  font-size: 0.95rem;
+  font-weight: 400;
+  line-height: 1.9;
+  overflow-wrap: anywhere;
+}
+
+.trajectory-page .timeline-description + .timeline-description {
+  margin-top: 16px;
+}
+
+/*
+==================================================
+   RODAPÉ DOS CARDS
+==================================================
+*/
+.trajectory-page .timeline-footer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid rgba(var(--color-border-rgb), 0.1);
+  color: var(--color-text-tint-8);
+  font-size: 0.77rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.trajectory-page .status-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 10px rgba(var(--color-primary-rgb), 0.4);
+}
+
+/*
+==================================================
+   TECNOLOGIAS
+==================================================
+*/
+.trajectory-page .technology-list {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 22px;
+}
+
+.trajectory-page .technology-list span {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 11px;
+  border: 1px solid rgba(var(--color-border-rgb), 0.13);
+  border-radius: 8px;
+  background: rgba(var(--color-border-rgb), 0.045);
+  color: var(--color-text-soft);
+  font-size: 0.75rem;
+  font-weight: 650;
+  transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+}
+
+/*
+==================================================
+   ENCERRAMENTO
+==================================================
+*/
+.trajectory-page .trajectory-end {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(60px, 8vw, 90px);
+  padding-top: 28px;
+  border-top: 1px solid var(--tr-border);
+}
+
+.trajectory-page .trajectory-end p {
+  margin: 0;
+  color: var(--tr-muted);
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.trajectory-page .end-indicator {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  box-shadow: 0 0 12px rgba(var(--color-primary-rgb), 0.5);
+}
+
+.page-intro {
+  max-width: 48rem;
+  margin-bottom: clamp(2rem,4vw,3.25rem);
+}
+
+.timeline {
+  max-width: 800px;
+}
+
+.timeline-item {
+  padding: 1.15rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: rgba(var(--color-bg-card-rgb), .72);
+  margin-bottom: 1rem;
+}
+
+.timeline-item::before {
+  left: calc(-1 * var(--space-xl) - 3px);
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px rgba(var(--color-primary-rgb), .08);
+}
+
+.timeline-date {
+  font-weight: 500;
+}
+
+/*
+==========================================================
+   Responsivo e preferências do usuário (media queries)
+==========================================================
+*/
+
+@media (max-width: 700px) {
+  .page-intro h1 {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 560px) {
+  /*
+  ==================================================
+     CELULARES
+  ==================================================
+  */
+  .trajectory-page {
+    padding: 54px 0;
+  }
+
+  .trajectory-page .container {
+    width: calc(100% - 32px);
+  }
+
+  .trajectory-page > .container > .page-intro {
+    margin-bottom: 55px;
+  }
+
+  .trajectory-page .page-lead {
+    margin-top: 18px;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+
+  .trajectory-page .trajectory-section {
+    margin-top: 62px;
+  }
+
+  .trajectory-page .section-heading {
+    margin-bottom: 28px;
+  }
+
+  .trajectory-page .section-heading h2 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .trajectory-page .section-heading > p {
+    font-size: 0.93rem;
+  }
+
+  /* Timeline lateral no celular */
+  .trajectory-page .timeline {
+    gap: 23px;
+    padding: 0 0 0 23px;
+  }
+
+  .trajectory-page .timeline-item {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 11px;
+    padding: 0;
+  }
+
+  .trajectory-page .timeline-date {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 0;
+    font-size: 0.78rem;
+    text-align: left;
+  }
+
+  .trajectory-page .timeline-dot {
+    top: 1px;
+    right: auto;
+    left: -24px;
+    width: 12px;
+    height: 12px;
+    flex-basis: 12px;
+  }
+
+  .trajectory-page .timeline-content {
+    width: 100%;
+    padding: 21px 18px;
+    border-radius: 16px;
+  }
+
+  .trajectory-page .timeline-card-top {
+    gap: 10px;
+    margin-bottom: 19px;
+  }
+
+  .trajectory-page .timeline-tag {
+    font-size: 0.66rem;
+  }
+
+  .trajectory-page .timeline-content h3 {
+    font-size: 1.08rem;
+  }
+
+  .trajectory-page .timeline-content .company {
+    margin-bottom: 16px;
+    font-size: 0.83rem;
+  }
+
+  .trajectory-page .timeline-description {
+    font-size: 0.9rem;
+    line-height: 1.85;
+  }
+
+  .trajectory-page .timeline-footer {
+    margin-top: 20px;
+    padding-top: 15px;
+    font-size: 0.72rem;
+  }
+
+  .trajectory-page .technology-list {
+    gap: 7px;
+  }
+
+  .trajectory-page .technology-list span {
+    padding: 7px 9px;
+    font-size: 0.7rem;
+  }
+
+  .trajectory-page .trajectory-end {
+    margin-top: 55px;
+  }
+
+  .trajectory-page .trajectory-end p {
+    font-size: 0.82rem;
+  }
+}
+
+@media (max-width: 360px) {
+  /*
+  ==================================================
+     CELULARES PEQUENOS
+  ==================================================
+  */
+  .trajectory-page .container {
+    width: calc(100% - 24px);
+  }
+
+  .trajectory-page .timeline {
+    padding-left: 21px;
+  }
+
+  .trajectory-page .timeline-dot {
+    left: -22px;
+  }
+
+  .trajectory-page .timeline-content {
+    padding: 17px 13px;
+  }
+
+  .trajectory-page .timeline-card-top {
+    align-items: flex-start;
+  }
+
+  .trajectory-page .timeline-index {
+    font-size: 0.7rem;
+  }
+
+  .trajectory-page .timeline-content h3 {
+    font-size: 1rem;
+  }
+}
+
+@media (hover: hover) {
+  /*
+  ==================================================
+     HOVER
+  ==================================================
+  */
+  .trajectory-page .timeline-content:hover {
+    transform: translateY(-4px);
+    border-color: rgba(var(--color-primary-rgb), 0.42);
+    background: linear-gradient( 145deg, rgba(var(--color-bg-surface-2-rgb), 0.99), rgba(var(--color-bg-night-rgb), 0.99) );
+    box-shadow: 0 20px 45px rgba(var(--color-black-rgb), 0.2),
+        0 0 25px rgba(var(--color-primary-rgb), 0.045);
+  }
+
+  .trajectory-page .timeline-item:hover .timeline-dot {
+    background: var(--color-primary);
+    box-shadow: 0 0 0 4px rgba(var(--color-primary-rgb), 0.12),
+        0 0 15px rgba(var(--color-primary-rgb), 0.5);
+  }
+
+  .trajectory-page .technology-list span:hover {
+    border-color: rgba(var(--color-primary-rgb), 0.35);
+    background: rgba(var(--color-primary-rgb), 0.08);
+    color: var(--color-primary);
+  }
+}
+
+@media (max-width: 800px) and (min-width: 561px) {
+  /*
+  ==================================================
+     TABLETS
+  ==================================================
+  */
+  .trajectory-page .container {
+    width: calc(100% - 40px);
+  }
+
+  .trajectory-page .timeline {
+    gap: 22px;
+  }
+
+  .trajectory-page .timeline-item {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .trajectory-page .timeline-date {
+    font-size: 0.75rem;
+  }
+
+  .trajectory-page .timeline-dot {
+    right: -29px;
+  }
+
+  .trajectory-page .timeline-content {
+    padding: 24px;
+    border-radius: 18px;
+  }
+}
