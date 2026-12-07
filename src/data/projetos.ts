@@ -14,7 +14,7 @@ export const projetos: Projeto[] = [
       'Aplicativo de eventos locais com busca, filtros por data, preço e categoria, mapa interativo com localização, cadastro de eventos com imagem, favoritos, "como chegar", salvar na agenda e compartilhamento. Começou na graduação em ADS e está sendo evoluído para nível profissional.',
     tecnologias: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
     imagem: '/img/projetos/eventflow.jpg',
-    status: 'Em evolução',
+    status: 'Publicado',
     linkCodigo: 'https://github.com/randersonsouzacode/App-EventFlow',
     destaque: true,
   },
@@ -33,22 +33,7 @@ export const projetos: Projeto[] = [
     linkCodigo: 'https://github.com/randersonsouzacode/sobrou-app-mobile',
     destaque: true,
   },
-  {
-    id: 'portfolio',
-    titulo: 'Portfólio pessoal',
-    categoria: 'Projeto pessoal',
-    tipo: 'Portfólio',
-    descricaoCurta:
-      'Este site: portfólio multipágina com rotas, componentes e dados tipados.',
-    descricao:
-      'Portfólio multipágina com navegação entre rotas, componentes reutilizáveis, dados tipados em TypeScript, terminal interativo, filtros de certificados e animações de entrada.',
-    tecnologias: ['React', 'TypeScript', 'Vite', 'React Router'],
-    imagem: '/img/projetos/portfolio.svg',
-    status: 'Publicado',
-    // ✏️ REVISE: coloque o link do site publicado e do repositório
-    linkCodigo: 'https://github.com/randersonsouzacode',
-    destaque: true,
-  },
+ 
 ];
 
 export const projetosEmDestaque = projetos.filter((projeto) => projeto.destaque);
