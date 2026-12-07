@@ -13,7 +13,7 @@ export const projetos: Projeto[] = [
     descricao:
       'Aplicativo de eventos locais com busca, filtros por data, preço e categoria, mapa interativo com localização, cadastro de eventos com imagem, favoritos, "como chegar", salvar na agenda e compartilhamento. Começou na graduação em ADS e está sendo evoluído para nível profissional.',
     tecnologias: ['React Native', 'Expo', 'TypeScript', 'Supabase'],
-    imagem: '/img/projetos/eventflow.svg',
+    imagem: '/img/projetos/eventflow.jpg',
     status: 'Em evolução',
     linkCodigo: 'https://github.com/randersonsouzacode/App-EventFlow',
     destaque: true,
