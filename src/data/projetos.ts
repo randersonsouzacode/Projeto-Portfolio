@@ -44,7 +44,7 @@ export const projetos: Projeto[] = [
       'Sistema de catálogo de filmes com página pública e painel administrativo. A API REST em PHP, com PDO e MySQL, faz o CRUD de filmes e gêneros, recebe o upload das capas e serve os dados para o front-end, que consome a API com Fetch, permite buscar por título, filtrar por gênero e abrir trailers do YouTube.',
     tecnologias: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'API REST'],
     imagem: '/img/projetos/cinetech.jpg',
-    status: 'Em desenvolvimento',
+    status: 'Publicado',
     linkCodigo: 'https://github.com/randersonsouzacode/CineTech',
     destaque: false,
   },
