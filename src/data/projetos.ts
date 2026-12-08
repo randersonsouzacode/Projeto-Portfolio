@@ -46,7 +46,7 @@ export const projetos: Projeto[] = [
     imagem: '/img/projetos/cinetech.jpg',
     status: 'Publicado',
     linkCodigo: 'https://github.com/randersonsouzacode/CineTech',
-    destaque: false,
+    destaque: true,
   },
  
 ];
