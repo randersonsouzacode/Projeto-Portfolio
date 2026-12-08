@@ -28,10 +28,25 @@ export const projetos: Projeto[] = [
     descricao:
       'Aplicativo de controle de despesas para iOS e Android. Mostra o saldo do mês, as despesas por categoria e um relatório, com dados salvos no próprio aparelho. Projeto criado para praticar arquitetura, navegação com Expo Router e gerenciamento de estado.',
     tecnologias: ['React Native', 'Expo Router', 'TypeScript', 'Nativewind', 'Zustand'],
-    imagem: '/img/projetos/sobrou.svg',
+    imagem: '/img/projetos/sobrou.jpg',
     status: 'Em desenvolvimento',
     linkCodigo: 'https://github.com/randersonsouzacode/sobrou-app-mobile',
     destaque: true,
+  },
+    {
+    id: 'cinetech',
+    titulo: 'CineTech',
+    categoria: 'Aplicação web',
+    tipo: 'Catálogo de filmes',
+    descricaoCurta:
+      'Catálogo de filmes com painel admin e API REST própria em PHP e MySQL.',
+    descricao:
+      'Sistema de catálogo de filmes com página pública e painel administrativo. A API REST em PHP, com PDO e MySQL, faz o CRUD de filmes e gêneros, recebe o upload das capas e serve os dados para o front-end, que consome a API com Fetch, permite buscar por título, filtrar por gênero e abrir trailers do YouTube.',
+    tecnologias: ['PHP', 'MySQL', 'JavaScript', 'Bootstrap', 'API REST'],
+    imagem: '/img/projetos/cinetech.jpg',
+    status: 'Em desenvolvimento',
+    linkCodigo: 'https://github.com/randersonsouzacode/CineTech',
+    destaque: false,
   },
  
 ];
